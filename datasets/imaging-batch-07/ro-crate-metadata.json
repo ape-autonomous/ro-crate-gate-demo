@@ -14,12 +14,15 @@
     {
       "@id": "./",
       "@type": "Dataset",
-      "name": "Synthetic counts example",
+      "name": "Imaging batch 07 (synthetic)",
       "description": "Synthetic gene count table used to test crate acceptance checks.",
-      "datePublished": "04/12/2026",
-      "identifier": "doi:10.5555/xyz",
+      "datePublished": "2026-12-04",
+      "license": {
+        "@id": "https://spdx.org/licenses/CC-BY-4.0"
+      },
+      "identifier": "https://doi.org/10.5555/synthetic.0007",
       "author": {
-        "@id": "#missing-person"
+        "@id": "#zuse"
       },
       "hasPart": [
         {
@@ -50,9 +53,6 @@
         },
         {
           "@id": "data/README.md"
-        },
-        {
-          "@id": "data/raw_reads.fastq"
         }
       ]
     },
@@ -78,14 +78,18 @@
       "encodingFormat": "text/x-python"
     },
     {
-      "@id": "data/raw_reads.fastq",
-      "@type": "File",
-      "name": "Reads"
-    },
-    {
-      "@id": "notes/orphan.txt",
-      "@type": "File",
-      "name": "Orphan"
+      "@id": "#run1",
+      "@type": "CreateAction",
+      "name": "Generate counts",
+      "instrument": {
+        "@id": "scripts/make_counts.py"
+      },
+      "result": {
+        "@id": "data/counts.csv"
+      },
+      "agent": {
+        "@id": "#zuse"
+      }
     }
   ]
 }
